@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x),\\qquad S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}.",
+      "id": "bilateral-laurent-summand",
+      "lean_fragment": "let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n  monomial * (1 - monomial) ^ ((n : ℤ) + j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x)",
+      "id": "coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (HannaA391810.summand n j).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,0)=-1\\qquad\\text{for every }n\\ge 1.",
+      "id": "constant-term",
+      "lean_fragment": "∀ n : ℕ, 0 < n → HannaA391810.entry n 0 = -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
+  "reading": {
+    "en": {
+      "contribution": "(C.1) specifies the first entry of each row and the constant coefficient of the corresponding series.",
+      "credit": "Paul D. Hanna added (C.1) in revision 2 of A391810 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4 of their note, §4, page 3, Corollaries 1 and 2. The pinned TrureTuring theorem HannaLaurentDivisorFormula.divisor_formula supplies the formal result through its first conjunct.",
+      "motivation": "Hanna’s irregular triangle records the nonpositive coefficients of a bilateral Laurent series for each positive row.",
+      "statement": "For integers \\(n\\ge 1\\) and \\(k\\ge 0\\), let \\(T(n,k)\\) be the coefficient of \\(x^{-k}\\) in the formal Laurent expansion at zero given by\n\n$$\nT(n,k)=[x^{-k}]S_n(x),\\qquad S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}.\n$$\n\nPaul D. Hanna conjectured that\n\n$$\nT(n,0)=-1\\qquad\\text{for every }n\\ge 1.\n$$",
+      "title": "Hanna’s constant-term conjecture for OEIS A391810, Comment (C.1)"
+    },
+    "zh": {
+      "contribution": "猜想 (C.1) 确定了每个正整数行的首项，即对应 Laurent 级数的常数项。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 第 2 版加入 (C.1)。Haobo Ma 与 Wenlin Zhang 在其第 4 版札记第 4 节第 3 页推论 1 与 2 给出书面证明。固定 TrureTuring 定理 HannaLaurentDivisorFormula.divisor_formula 的首个合取给出形式证明。",
+      "motivation": "Hanna 的不规则三角表逐行记录一个双边形式 Laurent 级数的非正幂系数。",
+      "statement": "对整数 \\(n\\ge 1\\) 和 \\(k\\ge 0\\)，将下式在零点作形式 Laurent 展开，记 \\(x^{-k}\\) 的系数为 \\(T(n,k)\\)。\n\n$$\nT(n,k)=[x^{-k}]S_n(x),\\qquad S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}.\n$$\n\nPaul D. Hanna 猜想，对每个 \\(n\\ge 1\\) 都有\n\n$$\nT(n,0)=-1.\n$$",
+      "title": "Hanna 的 OEIS A391810 常数项猜想（评论 C.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091150-2435-oeis-a391810-comment-c1",
+  "review_scope": {
+    "boundary_cases": "At j = 0 the summand vanishes since n > 0. At j = −(n+1) it is −(1 − x^(n+1))⁻¹, with constant coefficient −1. The nonpositive coefficients agree with the integer row polynomial. The table ends at the inclusive index ⌊(n+1)/2⌋², and every coefficient past it vanishes.",
+    "correspondence": {
+      "conclusion": "The target asserts the value −1 in ℚ for the constant coefficient for every positive row. The coefficient is integral by its identification with the integer row polynomial.",
+      "correspondence": "For each row and each Laurent exponent, the coefficient receives contributions from finitely many summands. At exponent zero the frozen entry agrees definitionally with the coefficient of the actual Hahn sum. The Laurent coefficient corresponds to T(n,0) by FORMULA (1).",
+      "definitions": "HahnSeries.single j 1 is x^j. The exponent (n : ℤ) + j is an integer, so a negative exponent uses the Laurent field inverse. The finite-support sum of coefficients extracts the coefficient at −k.",
+      "hypotheses": "The only restriction on the row n in (C.1) is n ≥ 1. The definition sums over all j ∈ ℤ. The column k = 0 belongs to every printed row.",
+      "reviewer": "site-review-nenfzFyoqzUoX_x4F0XlcEyKqq-PONo-FQjtW1vNpcU",
+      "scope": "The target is the complete constant-term conjecture (C.1). The other numbered comments and row identities concern other column values, endpoints, zeros or row functionals.",
+      "source_statement": "OEIS A391810 revision 39, COMMENT (C.1), states “(C.1) T(n,0) = -1 for n >= 1.” NAME and FORMULA (1) identify the bilateral Laurent coefficients."
+    },
+    "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring row-series theorems identify the finite coefficient sum with the coefficient of the full Hahn sum and its integer row polynomial.",
+    "domains": "Rows are positive integers represented by n : ℕ with 0 < n. Columns k are natural numbers, summand indices j and Laurent exponents are integers, and the coefficients are in ℚ.",
+    "nonvacuity": "A row exists for each positive n by Laurent summability. The row n = 1 has polynomial −1 + y and includes k = 0.",
+    "preparer": "site-publication-dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
+    "reviewer": "site-review-nenfzFyoqzUoX_x4F0XlcEyKqq-PONo-FQjtW1vNpcU",
+    "source_sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7",
+    "target_digest": "c6225a3db92d7b6ad247eefd3a35ec435c35fd20d05e8342e7efec91c0124f41"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.1), “(C.1) T(n,0) = -1 for n >= 1.” NAME, the row-range COMMENT, and FORMULA (1) give the definition and range. AUTHOR gives the attribution.",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang prove (C.1) for every positive row in Corollaries 1 and 2 of their version 4 note. The first conjunct of the pinned TrureTuring theorem HannaLaurentDivisorFormula.divisor_formula proves the same assertion for the literal bilateral Laurent sum.",
+    "revision": "dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
+    "sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7"
+  },
+  "source_digest": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7",
+  "sources": {
+    "README.md": {
+      "sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\n/-- The summand indexed by the integer j, with integer powers in the Laurent field. -/\nnoncomputable def HannaA391810.summand (n : ℕ) (j : ℤ) : LaurentSeries ℚ :=\n  let monomial : LaurentSeries ℚ := HahnSeries.single j 1\n  monomial * (1 - monomial) ^ ((n : ℤ) + j)\n\n/-- For a positive row, the coefficient of x^(-k) in the bilateral Laurent sum. -/\nnoncomputable def HannaA391810.entry (n k : ℕ) : ℚ :=\n  ∑ᶠ j : ℤ, (HannaA391810.summand n j).coeff (-(k : ℤ))\n\n/-- COMMENT (C.1) in Paul D. Hanna's OEIS A391810. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → HannaA391810.entry n 0 = -1\n",
+    "state": "preparing",
+    "target_digest": "c6225a3db92d7b6ad247eefd3a35ec435c35fd20d05e8342e7efec91c0124f41"
+  },
+  "target_id": "proposition"
+}

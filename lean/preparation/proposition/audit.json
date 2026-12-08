@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For j > 0 its least exponent is j. For j = −h < 0 the least exponent is h(h − n − 1). These exponents tend to positive infinity in both directions.",
+      "clause": "bilateral-laurent-summand",
+      "conclusion": "The summand agrees with the source series term for every index j.",
+      "definitions": "The coefficient-one Hahn monomial and integer exponent implement x^j(1 − x^j)^(n+j).",
+      "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring row-series theorems identify the finite coefficient sum with the coefficient of the full Hahn sum and its integer row polynomial.",
+      "hypotheses": "For a positive row the j = 0 term is zero. For every nonzero j the base 1 − x^j is invertible.",
+      "nonvacuity": "A row exists for each positive n by Laurent summability. The row n = 1 has polynomial −1 + y and includes k = 0.",
+      "quantifiers": "For each n, the summand definition accepts every integer j.",
+      "scope_and_credit": "The source NAME gives the bilateral expression. The same identity is used in Ma and Zhang’s §2, Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the summand vanishes since n > 0. At j = −(n+1) it is −(1 − x^(n+1))⁻¹, with constant coefficient −1. The nonpositive coefficients agree with the integer row polynomial. The table ends at the inclusive index ⌊(n+1)/2⌋², and every coefficient past it vanishes.",
+      "clause": "coefficient",
+      "conclusion": "The coefficient is exactly T(n,k), with the integer polynomial coefficient embedded in ℚ.",
+      "definitions": "Finsum uses the coefficients of the defining terms at the integer exponent −k.",
+      "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring row-series theorems identify the finite coefficient sum with the coefficient of the full Hahn sum and its integer row polynomial.",
+      "hypotheses": "The argument applies to every positive n, including the row with n = 1.",
+      "nonvacuity": "A row exists for each positive n by Laurent summability. The row n = 1 has polynomial −1 + y and includes k = 0.",
+      "quantifiers": "Every k ≥ 0 is represented by a natural number, and each fixed Laurent coefficient has finite support in the summation index.",
+      "scope_and_credit": "The source FORMULA (1) and the row-range COMMENT agree with the polynomial correspondence and support bound in Ma and Zhang’s Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row n = 1 and column k = 0 are included. Row n = 0 is outside the source domain.",
+      "clause": "constant-term",
+      "conclusion": "The equality fixes the coefficient at −1, with the original sign.",
+      "definitions": "With k = 0 the entry is the degree-zero Laurent coefficient.",
+      "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring row-series theorems identify the finite coefficient sum with the coefficient of the full Hahn sum and its integer row polynomial.",
+      "hypotheses": "The restriction 0 < n is exactly n ≥ 1.",
+      "nonvacuity": "A row exists for each positive n by Laurent summability. The row n = 1 has polynomial −1 + y and includes k = 0.",
+      "quantifiers": "The universal quantifier covers every positive natural n, which is every integer n ≥ 1.",
+      "scope_and_credit": "Paul D. Hanna added (C.1) in revision 2 of A391810 on 21 December 2025. Haobo Ma and Wenlin Zhang proved it in version 4 of their note, §4, page 3, Corollaries 1 and 2. The pinned TrureTuring theorem HannaLaurentDivisorFormula.divisor_formula supplies the formal result through its first conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8552afcbf80d79d62fdd48aa0bc27c7a9fb9b8e30d96730ccd6028d923af5a4",
+  "repository": "lean4human/L4H-20261208-091150-2435-oeis-a391810-comment-c1",
+  "reviewer_operation": "site-review-nenfzFyoqzUoX_x4F0XlcEyKqq-PONo-FQjtW1vNpcU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, bilingual publication and exact Lean target agree on the complete statement of Hanna’s (C.1). The Laurent expression, coefficient convention and positive-row hypothesis agree with A391810 revision 39. The coefficientwise sum equals the coefficient of the summable bilateral family and retains every source row. The finite polynomial identifies the printed row and shows that the constant coefficient takes the stated value. Revision 2 confirms the proposer and date, and the later written and formal proofs are credited in their respective roles.",
+  "source_digest": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7",
+  "target_id": "proposition"
+}
