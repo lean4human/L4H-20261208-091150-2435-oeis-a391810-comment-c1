@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091150-2435-oeis-a391810-comment-c1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers \\(n\\ge 1\\) and \\(k\\ge 0\\), let \\(T(n,k)\\) be the coefficient of \\(x^{-k}\\) in the formal Laurent expansion at zero given by\n\n$$\nT(n,k)=[x^{-k}]S_n(x),\\qquad S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}.\n$$\n\nPaul D. Hanna conjectured that\n\n$$\nT(n,0)=-1\\qquad\\text{for every }n\\ge 1.\n$$",
+          "title": "Hanna’s constant-term conjecture for OEIS A391810, Comment (C.1)",
+          "value": "The identity determines the initial entry of every row of the array as well as the constant coefficient of its defining Laurent series."
+        },
+        "zh": {
+          "statement": "对整数 \\(n\\ge 1\\) 和 \\(k\\ge 0\\)，将下式在零点作形式 Laurent 展开，记 \\(x^{-k}\\) 的系数为 \\(T(n,k)\\)。\n\n$$\nT(n,k)=[x^{-k}]S_n(x),\\qquad S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}.\n$$\n\nPaul D. Hanna 猜想，对每个 \\(n\\ge 1\\) 都有\n\n$$\nT(n,0)=-1.\n$$",
+          "title": "Hanna 的 OEIS A391810 常数项猜想（评论 C.1）",
+          "value": "该恒等式确定了每一行的首项及定义该行的 Laurent 级数的常数项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.1), “(C.1) T(n,0) = -1 for n >= 1.” NAME, the row-range COMMENT, and FORMULA (1) give the definition and range. AUTHOR gives the attribution.",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang prove (C.1) for every positive row in Corollaries 1 and 2 of their version 4 note. The first conjunct of the pinned TrureTuring theorem HannaLaurentDivisorFormula.divisor_formula proves the same assertion for the literal bilateral Laurent sum.",
+        "revision": "dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
+        "sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7"
+      },
+      "state": "preparing",
+      "target_digest": "c6225a3db92d7b6ad247eefd3a35ec435c35fd20d05e8342e7efec91c0124f41"
+    }
+  }
 }
