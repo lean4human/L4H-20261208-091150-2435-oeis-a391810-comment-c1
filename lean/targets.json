@@ -24,6 +24,30 @@
           "value": "该恒等式确定了每一行的首项及定义该行的 Laurent 级数的常数项。"
         }
       },
+      "review": {
+        "boundary_cases": "At j = 0 the summand vanishes since n > 0. At j = −(n+1) it is −(1 − x^(n+1))⁻¹, with constant coefficient −1. The nonpositive coefficients agree with the integer row polynomial. The table ends at the inclusive index ⌊(n+1)/2⌋², and every coefficient past it vanishes.",
+        "correspondence": {
+          "conclusion": "The target asserts the value −1 in ℚ for the constant coefficient for every positive row. The coefficient is integral by its identification with the integer row polynomial.",
+          "correspondence": "For each row and each Laurent exponent, the coefficient receives contributions from finitely many summands. At exponent zero the frozen entry agrees definitionally with the coefficient of the actual Hahn sum. The Laurent coefficient corresponds to T(n,0) by FORMULA (1).",
+          "definitions": "HahnSeries.single j 1 is x^j. The exponent (n : ℤ) + j is an integer, so a negative exponent uses the Laurent field inverse. The finite-support sum of coefficients extracts the coefficient at −k.",
+          "hypotheses": "The only restriction on the row n in (C.1) is n ≥ 1. The definition sums over all j ∈ ℤ. The column k = 0 belongs to every printed row.",
+          "reviewer": "site-review-nenfzFyoqzUoX_x4F0XlcEyKqq-PONo-FQjtW1vNpcU",
+          "scope": "The target is the complete constant-term conjecture (C.1). The other numbered comments and row identities concern other column values, endpoints, zeros or row functionals.",
+          "source_statement": "OEIS A391810 revision 39, COMMENT (C.1), states “(C.1) T(n,0) = -1 for n >= 1.” NAME and FORMULA (1) identify the bilateral Laurent coefficients."
+        },
+        "dependencies": "The target imports Mathlib LaurentSeries and HahnSeries.Summable. The fixed TrureTuring row-series theorems identify the finite coefficient sum with the coefficient of the full Hahn sum and its integer row polynomial.",
+        "domains": "Rows are positive integers represented by n : ℕ with 0 < n. Columns k are natural numbers, summand indices j and Laurent exponents are integers, and the coefficients are in ℚ.",
+        "evidence": {
+          "audit_sha256": "b959f1869c39f11ae84e8657d561543d75c689cbb9132fb3b75f14f9b23500f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8552afcbf80d79d62fdd48aa0bc27c7a9fb9b8e30d96730ccd6028d923af5a4"
+        },
+        "nonvacuity": "A row exists for each positive n by Laurent summability. The row n = 1 has polynomial −1 + y and includes k = 0.",
+        "preparer": "site-publication-dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
+        "reviewer": "site-review-nenfzFyoqzUoX_x4F0XlcEyKqq-PONo-FQjtW1vNpcU",
+        "source_sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7",
+        "target_digest": "c6225a3db92d7b6ad247eefd3a35ec435c35fd20d05e8342e7efec91c0124f41"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "dd1cf19efa8847e6babbcc9b6467d7ab92c3f306",
         "sha256": "d8435d51f2c2d97b027772e49bc79cfa8a8879652fead1f0e0b94657285784b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6225a3db92d7b6ad247eefd3a35ec435c35fd20d05e8342e7efec91c0124f41"
     }
   }
